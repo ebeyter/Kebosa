@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aşkıma</title>
+<meta name="claude:search" content="A cute animated get-well-soon gift page for a loved one. It opens with an envelope that releases a handwritten love letter, then a breathing exercise with a smiling heart character, a checklist that fills a heart, and a hug button where two little hearts squeeze together. Pink, playful, like a digital love card.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 180'%3E%3Cpath d='M100 170C20 115 0 70 30 35C55 5 90 15 100 45C110 15 145 5 170 35C200 70 180 115 100 170Z' fill='%23ff3d6e'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffd6e3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg1:#ffd6e3;--bg2:#ffeef3;--ink:#5a1e3a;--soft:#9a4a6c;--pink:#ff6b9a;--red:#ff3d6e;--blush:#ffb3c7;--paper:#fffaf6;--card:rgba(255,255,255,.8);--glass:rgba(255,255,255,.7);--glassb:#fff;--dot:#f2b6c8;--nbb:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg1:#2b1030;--bg2:#451a45;--ink:#ffe6ef;--soft:#f4b6cc;--card:rgba(255,255,255,.08);--glass:rgba(255,255,255,.12);--glassb:rgba(255,255,255,.18);--dot:rgba(255,255,255,.25);--nbb:rgba(255,255,255,.15)}}
+:root[data-theme=dark]{color-scheme:dark;--bg1:#2b1030;--bg2:#451a45;--ink:#ffe6ef;--soft:#f4b6cc;--card:rgba(255,255,255,.08);--glass:rgba(255,255,255,.12);--glassb:rgba(255,255,255,.18);--dot:rgba(255,255,255,.25);--nbb:rgba(255,255,255,.15)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation;overflow-x:hidden}
+body{margin:0;overflow-x:hidden;min-height:100vh;min-height:100dvh;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(180deg,var(--bg2),var(--bg1));-webkit-user-select:none;user-select:none}
+#bgfix{position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg1))}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;margin:0 0 12px}
+h1{font-size:clamp(32px,8vw,50px)}h2{font-size:clamp(28px,7vw,42px)}
+p{margin:0 0 12px}.sub{color:var(--soft)}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#sky span{position:absolute;bottom:-60px;color:var(--pink);opacity:.35;animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0) rotate(-10deg)}50%{transform:translate(30px,-55vh) rotate(10deg)}100%{transform:translate(-10px,-115vh) rotate(-10deg)}}
+.step{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:600px;margin:0 auto;
+padding:calc(36px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left))}
+.step.on{display:flex;animation:pop .8s cubic-bezier(.2,1.4,.4,1)}
+.step.leaving{animation:leave .45s ease-in forwards}
+#s1.on{animation:unfold .8s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(20px)}to{opacity:1;transform:none}}
+@keyframes leave{to{opacity:0;transform:scale(1.08) translateY(-30px)}}
+@keyframes unfold{from{opacity:0;transform:translateY(120px) scale(.55)}to{opacity:1;transform:none}}
+button{font:600 18px Fredoka,sans-serif;border:0;border-radius:999px;padding:14px 30px;min-height:50px;background:linear-gradient(180deg,var(--pink),var(--red));color:#fff;cursor:pointer;box-shadow:0 6px 0 #c8244f,0 14px 30px -10px var(--red);transition:transform .12s,box-shadow .12s;-webkit-appearance:none;appearance:none}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #c8244f}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.ghost{background:none;box-shadow:none;color:var(--soft);font:600 16px Nunito,sans-serif;text-decoration:underline;margin-top:6px}
+.ghost:active{transform:none;box-shadow:none}
+/* envelope */
+.ewrap{position:relative;margin:30px 0 52px}
+.env{position:relative;width:min(78vw,320px);aspect-ratio:3/2;cursor:pointer;animation:wiggle 2.4s ease-in-out infinite}
+@supports not (aspect-ratio:1){.env{height:calc(min(78vw,320px)*.667)}}
+@keyframes wiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}95%{transform:rotate(-2deg)}}
+.env .back{position:absolute;inset:0;background:#ff8fb1;border-radius:14px}
+.env .letter{position:absolute;left:8%;right:8%;top:8%;height:84%;z-index:1;background:#fffaf6;border-radius:8px;display:grid;place-items:center;font:700 26px Caveat,cursive;color:#5a1e3a;box-shadow:0 6px 20px -8px #8a1f4a;
+transition:transform .7s .45s cubic-bezier(.3,1.3,.5,1),z-index 0s .45s}
+.env .front{position:absolute;inset:0;border-radius:14px;z-index:2;background:linear-gradient(135deg,#ffa3c0 50%,transparent 50%) left/50% 100% no-repeat,linear-gradient(225deg,#ffa3c0 50%,transparent 50%) right/50% 100% no-repeat,linear-gradient(0deg,#ff9cb9 50%,transparent 50%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:#ff7aa5;clip-path:polygon(0 0,100% 0,50% 100%);-webkit-clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s,z-index 0s .25s;z-index:3;border-radius:14px 14px 0 0}
+.env .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:4;font-size:40px;transition:opacity .2s,transform .3s}
+.env.open{animation:none}
+.env.open .flap{transform:perspective(600px) rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0;transform:translate(-50%,-50%) scale(1.6)}
+.env.open .letter{transform:translateY(-62%) scale(1.06);z-index:5}
+.note{position:absolute;bottom:-34px;left:-22px;width:112px;padding:7px 8px 8px;background:#fff6b3;color:#5a1e3a;font:700 15px/1.1 Caveat,cursive;text-align:center;transform:rotate(-7deg);box-shadow:0 8px 18px -8px #8a1f4a99;border-radius:3px;z-index:6;animation:float 3s ease-in-out infinite;pointer-events:none}
+.note b{display:block;font-size:20px;line-height:1;margin-bottom:2px}
+@keyframes float{50%{transform:rotate(-4deg) translateY(-4px)}}
+.ewrap.opening .note{opacity:0;transition:opacity .3s}
+/* kawaii heart */
+.kh{width:100%;height:100%;overflow:visible}
+.kh .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.kh.closed .eyes{animation:none;transform:scaleY(.12)}
+.bwrap{width:min(66vw,270px);height:calc(min(66vw,270px)*.9);margin:26px 0;position:relative;cursor:pointer}
+.bwrap .kh{position:relative;transition:transform 4s ease-in-out;transform:scale(.6)}
+.bwrap.big .kh{transform:scale(1.05)}
+.bwrap::before{content:"";position:absolute;inset:-10%;border-radius:50%;background:radial-gradient(var(--blush),transparent 65%);opacity:.6;transition:transform 4s ease-in-out;transform:scale(.6)}
+.bwrap.big::before{transform:scale(1.15)}
+#blabel{font:600 26px Fredoka,sans-serif;min-height:36px;margin-bottom:16px}
+.idle .kh{animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:scale(.6) translateY(-8px)}}
+/* letter */
+.paper{position:relative;background-color:#fffaf6;color:#5a1e3a;border-radius:6px;padding:40px 24px 26px;width:100%;text-align:start;transform:rotate(-1.2deg);box-shadow:0 24px 50px -24px #8a1f4a;
+background-image:repeating-linear-gradient(transparent 0 35px,#ffc2d4 35px 36px);background-position:0 30px;font:500 24px/36px Caveat,cursive;margin-bottom:28px;min-height:300px;-webkit-user-select:text;user-select:text}
+.paper::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;transform:translateX(-50%) rotate(3deg);background:rgba(255,179,199,.8);border-radius:3px}
+.paper .sig{font-weight:700;color:var(--red);text-align:right;margin:8px 0 0}
+.paper .stk{position:absolute;right:-10px;bottom:-16px;font-size:46px;transform:rotate(14deg)}
+.caret{display:inline-block;width:2px;height:24px;background:#ff3d6e;vertical-align:middle;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.hint{font-size:14px;color:var(--soft);margin:-14px 0 14px}
+/* checklist */
+.meter{width:120px;height:108px;margin:4px 0 16px}
+.meter.full{animation:beat .9s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+ul{list-style:none;padding:0;margin:0 0 20px;width:100%;display:grid;gap:10px}
+li label{display:flex;gap:14px;align-items:center;background:var(--card);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:2px solid rgba(255,255,255,.4);border-radius:20px;padding:12px 16px;cursor:pointer;text-align:left;transition:transform .2s}
+li label:active{transform:scale(.97)}
+li .ic{font-size:26px;flex:none}
+li .tx{flex:1;transition:opacity .3s}
+li input{-webkit-appearance:none;appearance:none;width:30px;height:30px;flex:none;margin:0;border:3px solid var(--pink);border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .3s;background:transparent}
+li input:checked{background:var(--pink);transform:scale(1.15)}
+li input:checked::after{content:"♥";color:#fff;font-size:16px;line-height:1}
+li input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+li.ok .tx{text-decoration:line-through;text-decoration-color:var(--pink);opacity:.65}
+.done{font:600 21px Fredoka,sans-serif;color:var(--red);min-height:30px;margin-bottom:14px}
+/* hug */
+.hugstage{position:relative;width:min(86vw,340px);height:170px;margin:16px 0 8px}
+.hugstage .who{position:absolute;bottom:0;width:130px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.hugstage .who small{display:block;font:600 15px Fredoka,sans-serif;color:var(--soft);margin-top:-6px}
+.hugstage .me{left:0}.hugstage .you{right:0}
+.hugstage .who svg{height:120px}
+.hugging .me{transform:translateX(55px) rotate(12deg) scale(1.05)}
+.hugging .you{transform:translateX(-55px) rotate(-12deg) scale(1.05)}
+#hugline{font:700 28px/1.2 Caveat,cursive;min-height:70px;max-width:440px;margin:12px 0 4px}
+#count{color:var(--soft);font-size:15px;margin-top:14px}
+#tolast{visibility:hidden;margin-top:6px}
+/* last */
+.big .kh{width:min(56vw,230px);height:auto;animation:beat 1.2s ease-in-out infinite;margin-bottom:20px}
+.fx{position:fixed;pointer-events:none;z-index:9;font-size:26px;animation:fly 1.6s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.5) rotate(var(--r));opacity:0}}
+.rain{position:fixed;top:-40px;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+/* nav */
+.nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 24px -12px rgba(138,31,74,.6);border:1px solid var(--glassb)}
+.nav .nb{width:32px;height:32px;min-height:32px;padding:0 0 2px;border-radius:50%;font:600 20px/1 Fredoka,sans-serif;background:var(--nbb);color:var(--red);box-shadow:none;display:grid;place-items:center;transition:transform .2s,opacity .2s}
+.nav .nb:active{transform:scale(.88);box-shadow:none}
+.nav .nb:disabled{opacity:.3;cursor:default}
+#dots{display:flex;align-items:center;padding:0 2px}
+#dots button{all:unset;cursor:pointer;width:18px;height:32px;display:grid;place-items:center}
+#dots svg{width:10px;height:9px;fill:var(--dot);transition:transform .35s cubic-bezier(.3,1.6,.5,1),fill .3s}
+#dots .seen svg{fill:var(--blush)}
+#dots .on svg{fill:var(--red);transform:scale(1.45)}
+#dots button:disabled{cursor:default}
+@media(max-width:360px){.note{left:-10px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bgfix"></div>
+<div id="sky"></div>
+
+<template id="kh"><svg class="kh" viewBox="0 0 200 180" aria-hidden="true">
+  <path d="M100 170C20 115 0 70 30 35C55 5 90 15 100 45C110 15 145 5 170 35C200 70 180 115 100 170Z" fill="url(#hg)" stroke="#e8325f" stroke-width="4"/>
+  <ellipse cx="62" cy="48" rx="14" ry="8" fill="#fff" opacity=".6" transform="rotate(-30 62 48)"/>
+  <g class="eyes"><ellipse cx="76" cy="82" rx="8" ry="10" fill="#4a1530"/><ellipse cx="124" cy="82" rx="8" ry="10" fill="#4a1530"/><circle cx="79" cy="78" r="3" fill="#fff"/><circle cx="127" cy="78" r="3" fill="#fff"/></g>
+  <ellipse cx="58" cy="104" rx="12" ry="7" fill="#ff9fb8"/><ellipse cx="142" cy="104" rx="12" ry="7" fill="#ff9fb8"/>
+  <path d="M90 100Q100 112 110 100" fill="none" stroke="#4a1530" stroke-width="4" stroke-linecap="round"/>
+</svg></template>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fb1"/><stop offset="1" stop-color="#ff4d7d"/></linearGradient></defs></svg>
+
+<section class="step on" id="s0">
+  <h1>Psst… Aşkım</h1>
+  <p class="sub">Someone who loves you very much sent you a little something.</p>
+  <div class="ewrap" id="ewrap">
+    <div class="note"><b>🧸💋</b>A teddy bear and lots of kisses from me to you. They'll heal you fast and give you strength!</div>
+    <div class="env" id="env" role="button" tabindex="0" aria-label="Open the envelope">
+      <div class="back"></div><div class="letter">for you, aşkım ♥</div><div class="flap"></div><div class="front"></div><div class="seal">💌</div>
+    </div>
+  </div>
+  <button id="open">Open it</button>
+</section>
+
+<section class="step" id="s1">
+  <div class="paper"><span id="msg"></span><span class="caret" id="caret"></span><p class="sig" id="sig"></p><span class="stk">💗</span></div>
+  <p class="hint" id="hint">tap the letter to read it all at once</p>
+  <button data-go="2" id="tonext" style="visibility:hidden">Aww, next</button>
+</section>
+
+<section class="step" id="s2">
+  <h2>Today was a lot.</h2>
+  <p class="sub">Let's slow down together. Just breathe with this little heart.</p>
+  <div class="bwrap idle" id="bw" data-kh></div>
+  <div id="blabel"></div>
+  <button id="bstart">Breathe with me</button>
+</section>
+
+<section class="step" id="s3">
+  <h2>Doctor's orders</h2>
+  <p class="sub">Okay, my orders. Tick them all and watch the heart fill up.</p>
+  <svg class="meter" id="meter" viewBox="0 0 200 180" aria-hidden="true">
+    <defs><clipPath id="hc"><path d="M100 170C20 115 0 70 30 35C55 5 90 15 100 45C110 15 145 5 170 35C200 70 180 115 100 170Z"/></clipPath></defs>
+    <path d="M100 170C20 115 0 70 30 35C55 5 90 15 100 45C110 15 145 5 170 35C200 70 180 115 100 170Z" fill="rgba(255,255,255,.55)"/>
+    <rect id="fill" x="0" y="180" width="200" height="0" fill="url(#hg)" clip-path="url(#hc)"/>
+    <path d="M100 170C20 115 0 70 30 35C55 5 90 15 100 45C110 15 145 5 170 35C200 70 180 115 100 170Z" fill="none" stroke="#e8325f" stroke-width="6"/>
+  </svg>
+  <ul id="list"></ul>
+  <div class="done" id="done"></div>
+  <button data-go="4">One more thing</button>
+</section>
+
+<section class="step" id="s4">
+  <h2>I can't be there, so…</h2>
+  <p class="sub">Tap for a hug. As many as you need.</p>
+  <div class="hugstage" id="stage">
+    <div class="who me" data-kh><small>me</small></div>
+    <div class="who you" data-kh><small>you</small></div>
+  </div>
+  <div id="hugline"></div>
+  <button id="hug">Hug me 🤗</button>
+  <div id="count"></div>
+  <button class="ghost" id="tolast" data-go="5">okay, one last thing →</button>
+</section>
+
+<section class="step big" id="s5">
+  <div data-kh></div>
+  <h1>Get well soon, bebişim</h1>
+  <p class="sub" style="font-size:19px">Rest, heal, and let yourself be loved. I'll be there to hug you for real very, very soon.</p>
+  <p style="font:700 32px Caveat,cursive;color:var(--red)">Seni çok seviyorum bir tanem ♥</p>
+  <button id="again">Send more love</button>
+</section>
+
+<nav class="nav" aria-label="Pages"><button class="nb" id="prev" aria-label="Go back">‹</button><div id="dots"></div><button class="nb" id="next" aria-label="Go forward">›</button></nav>
+
+<script>
+{
+const FROM="";
+const MESSAGE="Aşkımmm, my bebişim, you staying in the hospital for so long made me so anxious. Your bebiş got scared, worried about you, and was so sad not to be there with you. But your bebiş held your hand the whole time, sent you kisses, and prayed for you. I wish I were literally right next to you right now, loving you, making you food, hugging you… but you're on my mind every single minute, aşkım. I LOVE YOU SO MUCH, aşkım. Get better right away, koca adamım. Someone at the gym put nazar on you, and 163 is going to beat them up. Now rest a lot, my love, and take good care of yourself. I love you so much and I'm sending you lots and lots of kisses.";
+const tasks=[["💧","Drink a big glass of water"],["🍲","Eat something you actually like"],["😴","Take a long nap, zero guilt"],["🫶","Let someone take care of you (no being stubborn)"],["📵","Put the phone down and rest"],["💌","Text me that you're okay, aşkım"]];
+const lines=["I'm so glad you're okay.","This one's long and extra tight.","You were so brave today, koca adamım.","Rest. I've got you, even from here.","This one comes with a forehead kiss.","You're my favourite person, you know that?","One for every hour in that waiting room.","Heal slowly. No rush at all.","I'm right here, always, aşkım.","You scared me, so here's another one.","Okay I can't stop.","Every tap is me thinking of you.","Squeeeeeze.","One more. And another one.","Seni çok seviyorum Keboşum. Now go rest."];
+
+const $=s=>document.querySelector(s);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const kh=$('#kh').innerHTML;
+document.querySelectorAll('[data-kh]').forEach(e=>e.insertAdjacentHTML('afterbegin',kh));
+
+/* floating hearts */
+$('#sky').innerHTML=Array.from({length:16},()=>`<span style="left:${Math.random()*100}%;font-size:${14+Math.random()*26}px;animation-duration:${10+Math.random()*12}s;animation-delay:${-Math.random()*20}s">♥</span>`).join('');
+
+/* fx */
+function burst(x,y,chars,n){for(let i=0;i<n;i++){const e=document.createElement('span');e.className='fx';e.textContent=chars[i%chars.length];const a=Math.random()*Math.PI*2,d=70+Math.random()*170;e.style.left=x-13+'px';e.style.top=y-13+'px';e.style.setProperty('--x',Math.cos(a)*d+'px');e.style.setProperty('--y',Math.sin(a)*d-70+'px');e.style.setProperty('--r',(Math.random()*90-45)+'deg');document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}}
+function rain(n){const c=['💖','💕','✨','🌸','💗'];for(let i=0;i<n;i++){const e=document.createElement('span');e.className='rain';e.textContent=c[i%c.length];e.style.left=Math.random()*100+'vw';e.style.fontSize=18+Math.random()*20+'px';e.style.animationDuration=2.5+Math.random()*2.5+'s';e.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),6500)}}
+const mid=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+
+/* state */
+let opened=false,stop=false,running=false,cur=0,max=0,typed=false,tdone=false;
+const bw=$('#bw'),bl=$('#blabel'),steps=[...document.querySelectorAll('.step')];
+const H='M100 170C20 115 0 70 30 35C55 5 90 15 100 45C110 15 145 5 170 35C200 70 180 115 100 170Z';
+$('#dots').innerHTML=steps.map((_,i)=>`<button aria-label="Page ${i+1}"><svg viewBox="0 0 200 180"><path d="${H}"/></svg></button>`).join('');
+const dots=[...document.querySelectorAll('#dots button')];
+
+function go(n){
+  cur=n;max=Math.max(max,n);
+  steps.forEach((s,i)=>{s.classList.remove('leaving');s.classList.toggle('on',i==n)});
+  dots.forEach((d,i)=>{d.classList.toggle('on',i==n);d.classList.toggle('seen',i<=max);d.disabled=i>max});
+  $('#prev').disabled=n==0;$('#next').disabled=n>=max;window.scrollTo(0,0);
+  if(n==0){opened=false;$('#env').classList.remove('open');$('#ewrap').classList.remove('opening')}
+  if(n==1)type();
+  if(n==2){stop=true;running=false;bw.classList.add('idle');bw.classList.remove('big');face().classList.remove('closed');$('#bstart').style.visibility='visible';bl.textContent=''}
+  if(n==5)rain(40);
+}
+dots.forEach((d,i)=>d.addEventListener('click',()=>{if(i<=max)go(i)}));
+$('#prev').addEventListener('click',()=>{if(cur>0)go(cur-1)});
+$('#next').addEventListener('click',()=>{if(cur<max)go(cur+1)});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+
+/* envelope: flap opens, letter rises out, page flows into the letter */
+function openEnv(){
+  if(opened)return;opened=true;
+  $('#env').classList.add('open');$('#ewrap').classList.add('opening');
+  setTimeout(()=>burst(...mid($('#env')),['💕','💖','✨'],18),700);
+  setTimeout(()=>{if(cur==0)steps[0].classList.add('leaving')},1150);
+  setTimeout(()=>{if(cur==0)go(1)},1550);
+}
+$('#env').addEventListener('click',openEnv);$('#open').addEventListener('click',openEnv);
+$('#env').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();openEnv()}});
+
+/* letter typewriter */
+function finish(){tdone=true;$('#msg').textContent=MESSAGE;$('#caret').style.display='none';$('#hint').style.visibility='hidden';$('#sig').textContent='Minik bebişin ♥';$('#tonext').style.visibility='visible'}
+async function type(){if(typed)return;typed=true;await wait(700);const m=$('#msg');for(let i=1;i<=MESSAGE.length&&!tdone;i++){m.textContent=MESSAGE.slice(0,i);await wait('.!…'.includes(MESSAGE[i-1])?240:26)}if(!tdone)finish()}
+$('.paper').addEventListener('click',()=>{if(!tdone)finish()});
+
+/* breathe */
+const face=()=>bw.querySelector('.kh');
+async function breathe(){
+  if(running||cur!=2)return;running=true;stop=false;bw.classList.remove('idle');$('#bstart').style.visibility='hidden';
+  for(let i=1;i<=4&&!stop;i++){
+    bl.textContent=`Breathe in… (${i}/4)`;face().classList.remove('closed');bw.classList.add('big');await wait(4000);if(stop)break;
+    bl.textContent='Hold it…';await wait(1500);if(stop)break;
+    bl.textContent='And breathe out…';face().classList.add('closed');bw.classList.remove('big');await wait(4500);
+  }
+  if(stop)return;
+  running=false;face().classList.remove('closed');
+  if(cur==2){bl.textContent='Good job, aşkım ♥';burst(...mid(bw),['💗','✨'],16);await wait(1600);if(cur==2)go(3)}
+}
+$('#bstart').addEventListener('click',breathe);bw.addEventListener('click',breathe);
+
+/* checklist */
+$('#list').innerHTML=tasks.map(([i,t],k)=>`<li><label><span class="ic">${i}</span><span class="tx">${t}</span><input type="checkbox" id="t${k}" aria-label="${t}"></label></li>`).join('');
+$('#list').addEventListener('change',e=>{
+  e.target.closest('li').classList.toggle('ok',e.target.checked);
+  const boxes=[...document.querySelectorAll('#list input')],n=boxes.filter(c=>c.checked).length;
+  const f=$('#fill'),h0=+f.getAttribute('height'),h1=180*n/boxes.length,t0=performance.now();
+  (function an(t){const k=Math.min(1,(t-t0)/600),e2=1-Math.pow(1-k,3),h=h0+(h1-h0)*e2;f.setAttribute('y',180-h);f.setAttribute('height',h);if(k<1)requestAnimationFrame(an)})(t0);
+  if(e.target.checked)burst(...mid(e.target),['💗','✨'],8);
+  const all=n==boxes.length;$('#meter').classList.toggle('full',all);
+  $('#done').textContent=all?"Heart full! I'm so proud of you.":'';
+  if(all)rain(30);
+});
+
+/* hugs */
+let h=0;
+$('#hug').addEventListener('click',()=>{h++;const st=$('#stage');st.classList.remove('hugging');void st.offsetWidth;st.classList.add('hugging');setTimeout(()=>st.classList.remove('hugging'),700);
+  $('#hugline').textContent=lines[(h-1)%lines.length];
+  $('#count').textContent=h+(h==1?' hug delivered':' hugs delivered');
+  setTimeout(()=>burst(...mid(st),['❤️','💕','💗','💖'],20),250);
+  if(h>=5)$('#tolast').style.visibility='visible';});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('button,label,input,.env,.paper,#bw,.nav'))burst(e.clientX,e.clientY,['💗','💕','✨'],5)});
+$('#again').addEventListener('click',()=>{rain(40);burst(...mid($('#again')),['💖','💕'],20)});
+
+go(0);
+}
+</script>
+</body>
+</html>
